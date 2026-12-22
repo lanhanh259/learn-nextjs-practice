@@ -23,7 +23,8 @@ function renderCard() {
 function parts(card: HTMLElement) {
   const box = card.querySelector(".quantity");
   expect(box, "trong thẻ chưa có <div className=\"quantity\">").toBeTruthy();
-  const scope = within(card);
+  // Chỉ tìm nút bên trong div.quantity
+  const scope = within(box as HTMLElement);
   return {
     minus: scope.queryByRole("button", { name: "-" }),
     plus: scope.queryByRole("button", { name: "+" }),
@@ -33,21 +34,26 @@ function parts(card: HTMLElement) {
 
 // Bấm nút như người dùng; chưa có nút thì báo lỗi dễ hiểu
 async function click(button: HTMLElement | null, label: string) {
-  expect(button, `trong thẻ chưa có nút ${label}`).toBeTruthy();
+  expect(button, `trong div.quantity chưa có nút ${label}`).toBeTruthy();
   if (button) await userEvent.setup().click(button);
 }
 
 test("tạo state bằng useState(1), import từ react", () => {
   expect(source, "thiếu dòng import { useState } from \"react\"")
-    .toMatch(/import\s*\{[^}]*\buseState\b[^}]*\}\s*from\s*["']react["']/);
+    // Nhận cả React.useState và import React, { useState }
+    .toMatch(/import\s+(?:\w+\s*,\s*)?\{[^}]*\buseState\b[^}]*\}\s*from\s*["']react["']|\bReact\.useState\b/);
   expect(source, "số lượng bắt đầu từ 1: viết useState(1)")
     .toMatch(/useState\(\s*1\s*\)/);
 });
 
 test("lúc đầu: hai nút - và +, số lượng là 1", () => {
   const { minus, plus, count } = renderCard();
-  expect(minus, "trong thẻ chưa có nút -").toBeTruthy();
-  expect(plus, "trong thẻ chưa có nút +").toBeTruthy();
+  expect(source, "trong JSX viết className, không viết class")
+    .not.toMatch(/\sclass=/);
+  expect(document.body.textContent, "thẻ mất nhãn Mới: giữ dòng <NewBadge />")
+    .toContain("Mới");
+  expect(minus, "trong <div className=\"quantity\"> chưa có nút -").toBeTruthy();
+  expect(plus, "trong <div className=\"quantity\"> chưa có nút +").toBeTruthy();
   expect(count(), "<span> trong div.quantity phải hiện số lượng 1")
     .toBe("1");
 });
@@ -108,4 +114,10 @@ test("số lượng là 1 thì bấm -: vẫn là 1", async () => {
   await click(minus, "-");
   expect(count(), "số lượng không giảm dưới 1: chỉ set khi quantity > 1")
     .toBe("1");
+  // Che số trên màn hình thì state vẫn xuống dưới 1
+  await click(plus, "+");
+  expect(
+    count(),
+    "bấm - ở 1 rồi bấm + phải hiện 2: state không được xuống dưới 1",
+  ).toBe("2");
 });
