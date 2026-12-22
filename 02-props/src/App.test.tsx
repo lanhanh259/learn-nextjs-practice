@@ -18,7 +18,8 @@ afterEach(() => {
 function cardProps() {
   render(<App />);
   const calls = vi.mocked(ProductCard).mock.calls;
-  return calls.map((call) => call[0] as Props);
+  // Ép kiểu: lúc thẻ chưa nhận props, lần gọi không có tham số
+  return calls.map((call) => (call as unknown[])[0] as Props);
 }
 
 type Props = Record<string, unknown>;
