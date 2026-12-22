@@ -3,7 +3,12 @@ import { NewBadge }
 import { image, name, price }
   from "./product";
 
-// Khai type props ở dưới dòng này
+// Props của thẻ: tên, giá, ảnh
+type ProductCardProps = {
+  name: string;
+  price: number;
+  image: string;
+};
 
 // Thẻ sản phẩm đang bán
 export function ProductCard() {

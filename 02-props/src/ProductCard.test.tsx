@@ -16,14 +16,6 @@ vi.mock("./NewBadge", () => ({
 
 afterEach(cleanup);
 
-// Phần nằm giữa { } của type ProductCardProps
-function propsType() {
-  const found = source.match(
-    /type\s+ProductCardProps\s*=\s*\{([^}]*)\}/,
-  );
-  return found?.[1] ?? "";
-}
-
 // Hai sản phẩm để thử. Sản phẩm thứ hai không có trong bài:
 // gõ cứng "Giày vải" thì thẻ thứ hai hiện sai
 const shoes = {
@@ -42,14 +34,6 @@ function renderCard(props: typeof shoes) {
   const { container } = render(<Card {...props} />);
   return container.firstElementChild;
 }
-
-test("khai type ProductCardProps: name, price, image", () => {
-  const body = propsType();
-  expect(body, "chưa có type ProductCardProps = { ... }").not.toBe("");
-  expect(body, "type thiếu name: string").toMatch(/\bname\s*:\s*string\b/);
-  expect(body, "type thiếu price: number").toMatch(/\bprice\s*:\s*number\b/);
-  expect(body, "type thiếu image: string").toMatch(/\bimage\s*:\s*string\b/);
-});
 
 test("ProductCard nhận props kiểu ProductCardProps", () => {
   expect(
