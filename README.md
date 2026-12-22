@@ -6,6 +6,7 @@ Code thực hành của khoá Next.js trên trang học. Mỗi bài một thư m
 |---|---|
 | `01-component-jsx/` | Component và JSX |
 | `02-props/` | Props |
+| `03-state-event/` | State và sự kiện |
 
 ## Lấy code
 
@@ -24,7 +25,7 @@ git pull
 Cần Node.js 22.18 trở lên.
 
 ```bash
-cd 01-component-jsx   # bài 2: cd 02-props
+cd 01-component-jsx   # bài 2: cd 02-props, bài 3: cd 03-state-event
 npm install
 npm run dev
 npm test
