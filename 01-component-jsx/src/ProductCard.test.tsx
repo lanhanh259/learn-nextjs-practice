@@ -12,6 +12,12 @@ vi.mock("./product", () => ({
   image: "/quan-jean.svg",
 }));
 
+// Thay NewBadge bằng nhãn giả để biết thẻ có dùng component không.
+// <NewBadge /> → "Nhãn giả"; tự gõ <span> thì không có "Nhãn giả"
+vi.mock("./NewBadge", () => ({
+  NewBadge: () => <span data-testid="new-badge">Nhãn giả</span>,
+}));
+
 afterEach(cleanup);
 
 // Vẽ thẻ vào trình duyệt giả, trả về thẻ ngoài cùng
@@ -48,6 +54,6 @@ test("giá nằm trong <p> có class price, dạng 300000 đ", () => {
 });
 
 test("có nhãn Mới của component NewBadge bên trong thẻ", () => {
-  const badge = renderCard()?.querySelector(".badge");
-  expect(badge?.textContent, "trong thẻ chưa có <NewBadge />").toBe("Mới");
+  const badge = renderCard()?.querySelector("[data-testid=new-badge]");
+  expect(badge, "trong thẻ chưa có <NewBadge /> (tự gõ <span> thì chưa đạt)").toBeTruthy();
 });
