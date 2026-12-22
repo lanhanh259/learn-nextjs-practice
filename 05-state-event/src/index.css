@@ -24,6 +24,20 @@ body {
   font-weight: 600;
 }
 
+/* Nút nằm ngay trong thẻ, như nút Thêm vào giỏ */
+.product-card > button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
 .badge {
   padding: 2px 8px;
   border-radius: 999px;

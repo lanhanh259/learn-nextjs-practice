@@ -2,7 +2,7 @@ import { ProductCard }
   from "./ProductCard";
 
 // Vẽ cả trang của cửa hàng:
-// tiêu đề, rồi ba thẻ sản phẩm
+// tiêu đề, rồi các thẻ sản phẩm
 export function App() {
   return (
     <main>

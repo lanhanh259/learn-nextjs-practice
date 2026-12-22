@@ -1,6 +1,6 @@
 import { cleanup, render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { ProductCard } from "./ProductCard";
 // Chữ của file ProductCard.tsx, để kiểm cách viết
 import source from "./ProductCard.tsx?raw";
@@ -46,7 +46,7 @@ test("tạo state bằng useState(1), import từ react", () => {
     .toMatch(/useState\(\s*1\s*\)/);
 });
 
-test("lúc đầu: hai nút - và +, số lượng là 1", () => {
+test("lúc đầu: hai nút - và +, số lượng là 1", async () => {
   const { minus, plus, count } = renderCard();
   expect(source, "trong JSX viết className, không viết class")
     .not.toMatch(/\sclass=/);
@@ -56,6 +56,16 @@ test("lúc đầu: hai nút - và +, số lượng là 1", () => {
   expect(plus, "trong <div className=\"quantity\"> chưa có nút +").toBeTruthy();
   expect(count(), "<span> trong div.quantity phải hiện số lượng 1")
     .toBe("1");
+  // Nút của bài 4 vẫn phải chạy
+  const alertBox = vi.fn();
+  vi.stubGlobal("alert", alertBox);
+  const add = within(document.body)
+    .queryByRole("button", { name: "Thêm vào giỏ" });
+  expect(add, "thẻ mất nút Thêm vào giỏ của bài 4").toBeTruthy();
+  if (add) await userEvent.setup().click(add);
+  expect(alertBox.mock.calls, "nút Thêm vào giỏ phải giữ onClick={handleClick}")
+    .toEqual([["Đã thêm Giày vải vào giỏ"]]);
+  vi.unstubAllGlobals();
 });
 
 test("bấm + hai lần: số lượng là 3", async () => {
