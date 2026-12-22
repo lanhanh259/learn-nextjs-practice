@@ -1,6 +1,8 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { ProductCard } from "./ProductCard";
+// Chữ của file ProductCard.tsx, để kiểm cách viết
+import source from "./ProductCard.tsx?raw";
 
 // Bộ chấm thay dữ liệu sản phẩm bằng một sản phẩm khác.
 // Thẻ đọc từ biến bằng {} thì hiện "Quần jean"; gõ cứng "Áo thun trắng" thì không đạt.
@@ -22,6 +24,8 @@ test("thẻ ngoài cùng là <article> có class product-card", () => {
   const card = renderCard();
   expect(card?.tagName, "thẻ ngoài cùng phải là <article>").toBe("ARTICLE");
   expect(card?.className, "thiếu className=\"product-card\"").toBe("product-card");
+  // React vẫn chạy được class=, nhưng JSX phải viết className=
+  expect(source, "JSX viết className=, không viết class=").not.toMatch(/\bclass=/);
 });
 
 test("ảnh <img> lấy src từ image, alt từ name", () => {
