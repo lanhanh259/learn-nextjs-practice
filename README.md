@@ -5,6 +5,7 @@ Code thực hành của khoá Next.js trên trang học. Mỗi bài một thư m
 | Thư mục | Bài |
 |---|---|
 | `01-component-jsx/` | Component và JSX |
+| `02-props/` | Props |
 
 ## Lấy code
 
@@ -18,15 +19,15 @@ Khi có bài mới, gõ trong thư mục `learn-nextjs-practice`:
 git pull
 ```
 
-## Chạy bài 1
+## Chạy một bài
 
 Cần Node.js 22.18 trở lên.
 
 ```bash
-cd 01-component-jsx
+cd 01-component-jsx   # bài 2: cd 02-props
 npm install
 npm run dev
 npm test
 ```
 
-`npm run dev` mở trang ở http://localhost:5173 (nhấn `Ctrl+C` để dừng). `npm test` chạy bộ chấm.
+`npm run dev` mở trang ở http://localhost:5173 (nhấn `Ctrl+C` để dừng). `npm test` chạy bộ chấm. Muốn chạy riêng một file test thì thêm một phần tên file, ví dụ `npm test ProductCard`.
