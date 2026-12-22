@@ -1,7 +1,7 @@
 import { NewBadge }
   from "./NewBadge";
 
-// Khai type của props ở dưới dòng này
+// Khai type props ở dưới dòng này
 
 // Thẻ sản phẩm đang bán
 export function ProductCard({
