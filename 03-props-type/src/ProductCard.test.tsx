@@ -1,6 +1,6 @@
 import { cleanup, render } from "@testing-library/react";
 import type { ComponentType } from "react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { ProductCard } from "./ProductCard";
 // Chữ của file ProductCard.tsx, để kiểm cách viết
 import file from "./ProductCard.tsx?raw";
@@ -8,7 +8,50 @@ import file from "./ProductCard.tsx?raw";
 // Bỏ comment: code viết trong comment không được tính
 const source = file.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
 
+// Thay NewBadge bằng nhãn giả để biết thẻ có dùng component không.
+// <NewBadge /> → "Nhãn giả"; tự gõ <span> thì không có "Nhãn giả"
+vi.mock("./NewBadge", () => ({
+  NewBadge: () => <span data-testid="new-badge">Nhãn giả</span>,
+}));
+
 afterEach(cleanup);
+
+// Hai sản phẩm để thử. Sản phẩm thứ hai không có trong bài:
+// gõ cứng "Giày vải" thì thẻ thứ hai hiện sai
+const shoes = {
+  name: "Giày vải",
+  price: 250000,
+  image: "/giay-vai.svg",
+};
+const hat = { name: "Nón len", price: 70000, image: "/non-len.svg" };
+const samples = [shoes, hat];
+
+// Vẽ thẻ với một sản phẩm, trả về thẻ ngoài cùng
+function renderCard(props: typeof shoes) {
+  cleanup();
+  // Ép kiểu: file test không báo đỏ khi thẻ chưa nhận props
+  const Card = ProductCard as unknown as ComponentType<typeof props>;
+  const { container } = render(<Card {...props} />);
+  return container.firstElementChild;
+}
+
+// Thẻ phải hiện đúng sản phẩm được truyền vào
+function expectProduct(want: typeof shoes) {
+  const card = renderCard(want);
+  expect(card?.classList.contains("product-card"), "giữ thẻ ngoài <article className=\"product-card\">")
+    .toBe(true);
+  expect(card?.querySelector("h2")?.textContent, "<h2> phải hiện tên lấy từ prop name")
+    .toBe(want.name);
+  expect(card?.querySelector("p.price")?.textContent, "giá phải là {price} rồi tới chữ đ")
+    .toBe(`${want.price} đ`);
+  const img = card?.querySelector("img");
+  expect(img?.getAttribute("src"), "ảnh phải lấy src từ prop image")
+    .toBe(want.image);
+  expect(img?.getAttribute("alt"), "ảnh phải lấy alt từ prop name")
+    .toBe(want.name);
+  expect(card?.querySelector("[data-testid=new-badge]"), "giữ <NewBadge /> trong thẻ")
+    .toBeTruthy();
+}
 
 // Phần nằm giữa { } của type ProductCardProps
 function propsType() {
@@ -40,15 +83,5 @@ test("ProductCard nhận props kiểu ProductCardProps", () => {
   ).toMatch(
     /function\s+ProductCard\s*\(\s*(\{[^}]*\}|\w+)\s*:\s*ProductCardProps\s*\)/,
   );
-  // Thẻ vẫn phải hiện đúng sản phẩm được truyền vào
-  const Card = ProductCard as unknown as ComponentType<Record<string, unknown>>;
-  const { container } = render(
-    <Card name="Giày vải" price={250000} image="/giay-vai.svg" />,
-  );
-  expect(container.querySelector("h2")?.textContent, "thẻ phải giữ <h2>{name}</h2>")
-    .toBe("Giày vải");
-  expect(container.querySelector("p.price")?.textContent, "giữ dòng giá {price} đ")
-    .toBe("250000 đ");
-  expect(container.querySelector("img")?.getAttribute("src"), "giữ ảnh src={image}")
-    .toBe("/giay-vai.svg");
+  samples.forEach(expectProduct);
 });
