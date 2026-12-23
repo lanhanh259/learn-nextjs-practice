@@ -36,22 +36,38 @@ async function click(button: HTMLElement | null) {
   if (button) await userEvent.setup().click(button);
 }
 
-test("thẻ có nút Thêm vào giỏ, các phần cũ còn đủ", () => {
+test("thẻ có nút Thêm vào giỏ dưới nhãn Mới, các phần cũ còn đủ", () => {
   const { card, button } = renderCard();
   expect(button, "trong thẻ chưa có <button> ghi Thêm vào giỏ").toBeTruthy();
   expect(card.classList.contains("product-card"), "giữ thẻ ngoài <article className=\"product-card\">")
     .toBe(true);
   expect(card.textContent, "giữ tên, giá, nhãn Mới trên thẻ")
     .toMatch(/Giày vải[\s\S]*250000 đ[\s\S]*Mới/);
+  expect(
+    button?.parentElement === card && button.previousElementSibling?.textContent === "Mới",
+    "đặt <button> ngay dưới <NewBadge />, bên trong <article>",
+  ).toBe(true);
 });
 
-test("mở trang, chưa bấm: chưa có thông báo", () => {
-  const { button } = renderCard();
+test("chưa bấm nút: chưa có thông báo", async () => {
+  const { card, button } = renderCard();
   expect(button, "trong thẻ chưa có <button> ghi Thêm vào giỏ").toBeTruthy();
+  if (!button) return;
   expect(
     messages(),
     "thông báo hiện khi chưa bấm: viết onClick={handleClick}, không có ()",
   ).toEqual([]);
+
+  const user = userEvent.setup();
+  const title = card.querySelector("h2") ?? card;
+  await user.hover(button);
+  expect(messages(), "mới rê chuột vào nút đã hiện thông báo: dùng onClick").toEqual([]);
+  await user.click(title);
+  expect(messages(), "bấm vào tên sản phẩm cũng hiện thông báo: đặt onClick ở <button>").toEqual([]);
+  // Nhấn giữ trên nút rồi kéo ra ngoài mới thả, và ngược lại: chưa phải một cú bấm
+  await user.pointer([{ keys: "[MouseLeft>]", target: button }, { target: title }, { keys: "[/MouseLeft]" }]);
+  await user.pointer([{ keys: "[MouseLeft>]", target: title }, { target: button }, { keys: "[/MouseLeft]" }]);
+  expect(messages(), "chưa bấm trọn một cú đã hiện thông báo: dùng onClick").toEqual([]);
 });
 
 test("bấm một lần: hiện một thông báo", async () => {
