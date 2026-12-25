@@ -2,19 +2,19 @@
 
 Code thực hành của khoá Next.js trên trang học. Mỗi bài một thư mục.
 
-Số thư mục có thể khác số bài. Cứ vào đúng thư mục ghi trong đề.
+Tên thư mục là id của bài, bảng dưới xếp theo thứ tự học. Cứ vào đúng thư mục ghi trong đề.
 
 | Thư mục | Bài |
 |---|---|
-| `00-practice-repo/` | 1. Lấy và chấm một bài thực hành |
-| `01-component-jsx/` | 2. Component và JSX |
-| `01b-jsx-values/` | 3. Đưa giá trị vào JSX |
-| `01c-component-files/` | 4. Tách component ra file |
-| `02-props/` | 5. Props |
-| `02b-props-reuse/` | 6. Một component, nhiều thẻ |
-| `03-props-type/` | 7. Khai kiểu props |
-| `04-onclick-event/` | 8. Sự kiện click |
-| `05-state-event/` | 9. State |
+| `practice-repo/` | K1. Lấy và chấm một bài thực hành |
+| `component-jsx/` | K2. Component và JSX |
+| `jsx-values/` | K3. Đưa giá trị vào JSX |
+| `component-files/` | K4. Tách component ra file |
+| `props/` | K6. Props |
+| `props-reuse/` | K7. Một component, nhiều thẻ |
+| `props-type/` | K8. Khai kiểu props |
+| `onclick-event/` | K22. Sự kiện click |
+| `state-event/` | K23. State |
 
 ## Lấy code
 
@@ -28,12 +28,22 @@ Khi có bài mới, gõ trong thư mục `learn-nextjs-practice`:
 git pull
 ```
 
+Đã tải repo từ trước ngày 25/12/2026: tên thư mục khi đó có số ở đầu, ví dụ `02-props`, nay là `props`. `git pull` báo `would be overwritten by merge` thì cất code đang viết rồi tải lại:
+
+```bash
+git stash
+git pull
+git stash pop
+```
+
+Code bạn đã sửa nằm ở thư mục tên mới. File bạn tự tạo, ví dụ `CustomerCard.tsx`, vẫn ở thư mục tên cũ: kéo nó sang `src/` của thư mục tên mới. Thư mục tên cũ chỉ còn `node_modules` thì xoá được.
+
 ## Chạy một bài
 
 Cần Node.js `v24.15.0` trở lên trong dòng 24, hoặc `v26`.
 
 ```bash
-cd 00-practice-repo   # bài khác: đổi tên thư mục theo bảng trên
+cd practice-repo   # bài khác: đổi tên thư mục theo bảng trên
 npm install
 npm run dev
 npm test
