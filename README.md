@@ -24,7 +24,7 @@ git pull
 
 ## Chạy một bài
 
-Cần Node.js 22.18 trở lên.
+Cần Node.js 24.15 trở lên.
 
 ```bash
 cd 01-component-jsx   # bài khác: đổi tên thư mục theo bảng trên
