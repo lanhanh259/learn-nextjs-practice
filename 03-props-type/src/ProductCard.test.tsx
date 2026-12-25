@@ -16,6 +16,12 @@ vi.mock("./NewBadge", () => ({
 
 afterEach(cleanup);
 
+// Chữ trong một thẻ, bỏ khoảng trắng thừa.
+// normalize: chữ có dấu gõ bằng bộ gõ nào cũng so được như nhau
+function textOf(element: Element | null | undefined) {
+  return element?.textContent.normalize("NFC").replace(/\s+/g, " ").trim();
+}
+
 // Hai sản phẩm để thử. Sản phẩm thứ hai không có trong bài:
 // gõ cứng "Giày vải" thì thẻ thứ hai hiện sai
 const shoes = {
@@ -40,9 +46,9 @@ function expectProduct(want: typeof shoes) {
   const card = renderCard(want);
   expect(card?.classList.contains("product-card"), "giữ thẻ ngoài <article className=\"product-card\">")
     .toBe(true);
-  expect(card?.querySelector("h2")?.textContent, "<h2> phải hiện tên lấy từ prop name")
+  expect(textOf(card?.querySelector("h2")), "<h2> phải hiện tên lấy từ prop name")
     .toBe(want.name);
-  expect(card?.querySelector("p.price")?.textContent, "giá phải là {price} rồi tới chữ đ")
+  expect(textOf(card?.querySelector("p.price")), "giá phải là {price} rồi tới chữ đ")
     .toBe(`${want.price} đ`);
   const img = card?.querySelector("img");
   expect(img?.getAttribute("src"), "ảnh phải lấy src từ prop image")

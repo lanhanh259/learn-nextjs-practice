@@ -56,12 +56,12 @@ test("lúc đầu: hai nút - và +, số lượng là 1", async () => {
   expect(plus, "trong <div className=\"quantity\"> chưa có nút +").toBeTruthy();
   expect(count(), "<span> trong div.quantity phải hiện số lượng 1")
     .toBe("1");
-  // Nút của bài 4 vẫn phải chạy
+  // Nút Thêm vào giỏ vẫn phải chạy
   const alertBox = vi.fn();
   vi.stubGlobal("alert", alertBox);
   const add = within(document.body)
     .queryByRole("button", { name: "Thêm vào giỏ" });
-  expect(add, "thẻ mất nút Thêm vào giỏ của bài 4").toBeTruthy();
+  expect(add, "thẻ mất nút Thêm vào giỏ").toBeTruthy();
   if (add) await userEvent.setup().click(add);
   expect(alertBox.mock.calls, "nút Thêm vào giỏ phải giữ onClick={handleClick}")
     .toEqual([["Đã thêm Giày vải vào giỏ"]]);

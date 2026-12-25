@@ -1,8 +1,3 @@
-import { NewBadge }
-  from "./NewBadge";
-import { image, name, price }
-  from "./product";
-
 // Thẻ sản phẩm đang bán
 export function ProductCard() {
   return (

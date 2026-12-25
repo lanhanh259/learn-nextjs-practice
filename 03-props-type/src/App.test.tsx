@@ -31,10 +31,16 @@ const products: Product[] = [
   { name: "Mũ lưỡi trai", price: 90000, image: "/mu.svg" },
 ];
 
+// Chữ có dấu gõ bằng bộ gõ nào cũng so được như nhau, thừa dấu cách hai đầu vẫn đạt.
+// " Quần jean " → "Quần jean"; giá trị không phải chữ thì giữ nguyên
+function clean(value: unknown) {
+  return typeof value === "string" ? value.normalize("NFC").trim() : value;
+}
+
 // So props của một thẻ với sản phẩm cần có
 function expectCard(props: Props | undefined, want: Product, n: number) {
   expect(props, `App chưa dùng <ProductCard /> thứ ${n}`).toBeTruthy();
-  expect(props?.name, `thẻ ${n}: name phải là "${want.name}"`)
+  expect(clean(props?.name), `thẻ ${n}: name phải là "${want.name}"`)
     .toBe(want.name);
   expect(props?.price, `thẻ ${n}: thiếu prop price`).toBeDefined();
   expect(typeof props?.price, `thẻ ${n}: price phải là số, viết price={${want.price}}`)

@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  background: #f8fafc;
+}
+
+.product-card {
+  width: 220px;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.product-card h2 {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+
+.price {
+  margin: 0 0 8px;
+  color: #b91c1c;
+  font-weight: 600;
+}

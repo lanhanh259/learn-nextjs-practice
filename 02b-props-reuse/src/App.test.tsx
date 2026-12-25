@@ -18,8 +18,7 @@ afterEach(() => {
 function cardProps() {
   render(<App />);
   const calls = vi.mocked(ProductCard).mock.calls;
-  // Ép kiểu: lúc thẻ chưa nhận props, lần gọi không có tham số
-  return calls.map((call) => (call as unknown[])[0] as Props);
+  return calls.map(([props]) => props as Props);
 }
 
 type Props = Record<string, unknown>;
@@ -31,10 +30,16 @@ const products: Product[] = [
   { name: "Mũ lưỡi trai", price: 90000, image: "/mu.svg" },
 ];
 
+// Chữ có dấu gõ bằng bộ gõ nào cũng so được như nhau, thừa dấu cách hai đầu vẫn đạt.
+// " Quần jean " → "Quần jean"; giá trị không phải chữ thì giữ nguyên
+function clean(value: unknown) {
+  return typeof value === "string" ? value.normalize("NFC").trim() : value;
+}
+
 // So props của một thẻ với sản phẩm cần có
 function expectCard(props: Props | undefined, want: Product, n: number) {
   expect(props, `App chưa dùng <ProductCard /> thứ ${n}`).toBeTruthy();
-  expect(props?.name, `thẻ ${n}: name phải là "${want.name}"`)
+  expect(clean(props?.name), `thẻ ${n}: name phải là "${want.name}"`)
     .toBe(want.name);
   expect(props?.price, `thẻ ${n}: thiếu prop price`).toBeDefined();
   expect(typeof props?.price, `thẻ ${n}: price phải là số, viết price={${want.price}}`)
@@ -45,11 +50,13 @@ function expectCard(props: Props | undefined, want: Product, n: number) {
     .toBe(want.image);
 }
 
-test("thẻ thứ nhất: Áo thun trắng", () => {
-  expectCard(cardProps()[0], products[0]!, 1);
+test("thẻ thứ hai là Quần jean, thẻ thứ nhất vẫn là Áo thun trắng", () => {
+  const cards = cardProps();
+  expectCard(cards[0], products[0]!, 1);
+  expectCard(cards[1], products[1]!, 2);
 });
 
-test("ba thẻ: áo thun, quần jean, mũ lưỡi trai", () => {
+test("đúng ba thẻ: áo thun, quần jean, mũ lưỡi trai", () => {
   const cards = cardProps();
   expect(cards.length, "App phải dùng <ProductCard /> đúng ba lần").toBe(3);
   products.forEach((want, i) => expectCard(cards[i], want, i + 1));
